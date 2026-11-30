@@ -21,6 +21,23 @@ HELP_TEXT = ("Puedo decirte la hora, el día o la fecha, abrir YouTube, Google o
 
 NOT_UNDERSTOOD = "Perdón, no entendí el pedido"
 
+# The 12 commands Donna understands: (name, description, needs internet).
+# The order matches the test plan (CM-01 to CM-12), so the ids are 1 to 12.
+COMMAND_CATALOG = [
+    ("hora", "Dice la hora actual", False),
+    ("dia", "Dice el día de la semana", False),
+    ("fecha", "Dice la fecha completa", False),
+    ("abrir_youtube", "Abre YouTube en el navegador", True),
+    ("abrir_google", "Abre Google en el navegador", True),
+    ("buscar", "Busca en Google lo que pide el usuario", True),
+    ("abrir_wikipedia", "Abre Wikipedia en el navegador", True),
+    ("saludo", "Saluda al usuario", False),
+    ("presentacion", "Dice quién es Donna", False),
+    ("ayuda", "Explica lo que sabe hacer", False),
+    ("chiste", "Cuenta un chiste", False),
+    ("calculadora", "Suma, resta, multiplica y divide", False),
+]
+
 # Numbers the speech recognizer may write as words instead of digits.
 NUMBER_WORDS = {
     "cero": 0, "uno": 1, "una": 1, "un": 1, "dos": 2, "tres": 3, "cuatro": 4,

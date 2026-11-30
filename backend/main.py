@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from donna.commands import Commands
+from donna.commands import COMMAND_CATALOG, Commands
 from donna.history import History
 from donna.lip_sync import LipSync
 from donna.speech_to_text import SpeechToText
@@ -31,7 +31,7 @@ stt = SpeechToText()
 commands = Commands()
 tts = TextToSpeech(VOICE_PATH, AUDIO_DIR)
 lip_sync = LipSync()
-history = History(DB_PATH)
+history = History(DB_PATH, COMMAND_CATALOG)
 
 app.mount("/audio", StaticFiles(directory=AUDIO_DIR), name="audio")
 
@@ -82,6 +82,7 @@ def ask(audio: UploadFile):
         elapsed_ms(start, after_stt),
         elapsed_ms(after_stt, after_tts),
         elapsed_ms(start, end),
+        command=result["command"],
     )
 
     return {
