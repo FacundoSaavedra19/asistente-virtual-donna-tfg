@@ -1,7 +1,8 @@
+import logging
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Query, UploadFile
+from fastapi import FastAPI, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -15,6 +16,8 @@ BASE_DIR = Path(__file__).parent
 AUDIO_DIR = BASE_DIR / "audio"
 VOICE_PATH = BASE_DIR / "voices" / "es_AR-daniela-high.onnx"
 DB_PATH = BASE_DIR / "donna.db"
+
+logger = logging.getLogger("donna")
 
 app = FastAPI(title="Donna API")
 app.add_middleware(
@@ -45,11 +48,28 @@ def health():
 @app.post("/api/ask")
 def ask(audio: UploadFile):
     start = time.perf_counter()
-    question = stt.transcribe(audio.file)
+
+    # 1. Speech to text. If it fails, the audio is not valid (empty, not audio...).
+    try:
+        question = stt.transcribe(audio.file)
+    except Exception as exc:
+        fail(start, "", "stt", exc)
+        raise HTTPException(
+            status_code=400,
+            detail="No se pudo procesar el audio. Comprueba que sea un archivo de audio válido.",
+        )
     after_stt = time.perf_counter()
 
-    result = commands.execute(question)
-    filename, alignments = tts.synthesize(result["answer"])
+    # 2. Command + text to speech. If it fails, it is a server problem.
+    try:
+        result = commands.execute(question)
+        filename, alignments = tts.synthesize(result["answer"])
+    except Exception as exc:
+        fail(start, question, "tts", exc, t_stt_ms=elapsed_ms(start, after_stt))
+        raise HTTPException(
+            status_code=500,
+            detail="Donna no pudo generar la respuesta. Inténtalo de nuevo.",
+        )
     after_tts = time.perf_counter()
 
     visemes = lip_sync.visemes(alignments, tts.sample_rate)
@@ -71,6 +91,21 @@ def ask(audio: UploadFile):
         "visemes": visemes,
         "action": result["action"],
     }
+
+
+def fail(start, question, stage, exc, t_stt_ms=None):
+    """Logs the error in the console and saves it in the history."""
+    logger.exception("Error in stage %s", stage)
+    history.add(
+        question,
+        "",
+        None,
+        t_stt_ms,
+        None,
+        elapsed_ms(start, time.perf_counter()),
+        status="error",
+        error=f"{stage}: {exc}",
+    )
 
 
 @app.get("/api/history")
