@@ -21,6 +21,9 @@ HELP_TEXT = ("Puedo decirte la hora, el día o la fecha, abrir YouTube, Google o
 
 NOT_UNDERSTOOD = "Perdón, no entendí el pedido"
 
+# "busca ...", "buscar ..." or "busca en Google ..." (with or without accent).
+SEARCH = r"\bb[uú]sca(?:r)?(?: en google)? (.+)"
+
 # The 12 commands Donna understands: (name, description, needs internet).
 # The order matches the test plan (CM-01 to CM-12), so the ids are 1 to 12.
 COMMAND_CATALOG = [
@@ -65,6 +68,11 @@ def normalize(text):
     return " ".join(no_punctuation.split())
 
 
+def clean(text):
+    """Removes punctuation but keeps accents and capitals: '¿Busca música?' -> 'Busca música'."""
+    return " ".join(re.sub(r"[^\w+\-*/ ]", " ", text).split())
+
+
 def has_any(text, phrases):
     """True if any of the phrases appears in the text as whole words."""
     padded = f" {text} "
@@ -99,9 +107,11 @@ class Commands:
         if has_any(text, ["que dia", "el dia", "dia de hoy"]):
             return self._day()
 
-        search = re.search(r"\bbusca(?:r)?(?: en google)? (.+)", text)
+        search = re.search(SEARCH, text)
         if search:
-            return self._search(search.group(1))
+            # The query is taken from the original text so it keeps its accents.
+            original = re.search(SEARCH, clean(question), re.IGNORECASE)
+            return self._search(original.group(1) if original else search.group(1))
 
         if has_any(text, ["youtube"]) and has_any(text, ["abre", "abrir", "quiero ver", "pon"]):
             return self._open("YouTube", "https://www.youtube.com")
