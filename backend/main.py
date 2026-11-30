@@ -1,7 +1,7 @@
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, UploadFile
+from fastapi import FastAPI, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -74,5 +74,5 @@ def ask(audio: UploadFile):
 
 
 @app.get("/api/history")
-def get_history(limit: int = 20):
+def get_history(limit: int = Query(20, ge=1, le=100)):
     return history.latest(limit)
