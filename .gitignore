@@ -7,3 +7,4 @@ __pycache__/
 voices/
 audio/
 donna.db
+vcpkg/
