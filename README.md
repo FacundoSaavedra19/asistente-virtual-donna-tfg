@@ -156,7 +156,7 @@ frontend/
 docs/diagramas/         Diagramas UML y figuras de la memoria
 ```
 
-Los archivos de la raíz (`asistente.py`, `audio_input.py`, `audio_output.py`, `comandos.py`, `main.py`) corresponden a la primera versión de consola del asistente y se conservan como referencia.
+La carpeta `prototipo-consola/` contiene la primera versión de consola del asistente, anterior a la arquitectura cliente-servidor. Se conserva solo como referencia; la aplicación actual no la usa.
 
 ## Tecnologías
 
