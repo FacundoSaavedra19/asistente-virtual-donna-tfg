@@ -91,6 +91,7 @@ def ask(audio: UploadFile):
         "audio_url": f"/audio/{filename}",
         "visemes": visemes,
         "action": result["action"],
+        "command": result["command"],
     }
 
 
