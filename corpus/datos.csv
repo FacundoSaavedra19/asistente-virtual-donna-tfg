@@ -9,3 +9,13 @@ N07_Cual es la capital de Francia.m4a,"¿Cuál es la capital de Francia?",no_rec
 N08_Cuanto es 9 menos 4.m4a,"¿Cuánto es 9 menos 4?",calculadora,musica
 N09_Que hora es.m4a,"¿Qué hora es?",hora,rapido
 N10_Quiero ver YouTube.m4a,"Quiero ver YouTube",abrir_youtube,silencio
+f01.m4a,"¿Qué hora es?",hora,silencio
+F02.m4a,"¿Qué fecha es hoy?",fecha,silencio
+F03.m4a,"Abre Google",abrir_google,silencio
+F04.m4a,"Cuéntame un chiste",chiste,silencio
+F05.m4a,"¿Cuánto es 5 más 3?",calculadora,silencio
+F06.m4a,"Dime la hora",hora,musica
+F07.m4a,"Abre YouTube",abrir_youtube,musica
+F08.m4a,"¿Quién eres?",presentacion,musica
+F09.m4a,"¿Qué día es hoy?",dia,rapido
+F10.m4a,"Blablabla",no_reconocido,silencio
