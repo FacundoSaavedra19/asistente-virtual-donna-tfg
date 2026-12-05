@@ -1,0 +1,11 @@
+archivo,frase,comando_esperado,condicion
+N01_A que día estamos.m4a,"¿A qué día estamos?",fecha,silencio
+N02_Abre Google.m4a,"Abre Google",abrir_google,silencio
+N03_Ayuda.m4a,"Ayuda",ayuda,silencio
+N04_Buenos días.m4a,"Buenos días",saludo,silencio
+N05_Busca el tiempo en Andorra.m4a,"Busca el tiempo en Andorra",buscar,silencio
+N06_Como te llamas.m4a,"¿Cómo te llamas?",presentacion,musica
+N07_Cual es la capital de Francia.m4a,"¿Cuál es la capital de Francia?",no_reconocido,musica
+N08_Cuanto es 9 menos 4.m4a,"¿Cuánto es 9 menos 4?",calculadora,musica
+N09_Que hora es.m4a,"¿Qué hora es?",hora,rapido
+N10_Quiero ver YouTube.m4a,"Quiero ver YouTube",abrir_youtube,silencio
