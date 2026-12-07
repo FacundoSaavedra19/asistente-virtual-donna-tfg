@@ -34,10 +34,12 @@ app/
 │   └── donnaApi.ts              # Cliente HTTP de FastAPI (ask, history, health) y validación
 └── utils/
     ├── historyFormat.ts         # Formato de fechas y tiempos del historial
+    ├── lipSyncDebug.ts          # Registro de depuración del lip-sync (?debug=lipsync)
     └── visemeMouth.ts           # Visemas → expresiones faciales ARKit
 tests/
 ├── donnaApi.test.ts             # Pruebas del cliente de la API (node --test)
 ├── donnaHistory.test.ts         # Pruebas del historial (GET /api/history y formato)
+├── lipSyncDebug.test.ts         # Pruebas del registro de lip-sync (activación y CSV)
 └── visemeMouth.test.ts          # Pruebas de la lógica de visemas
 public/
 ├── models/facecap.glb           # Modelo 3D del avatar (ejemplo de Three.js)
@@ -103,6 +105,29 @@ const { audio, visemes, speaking, listening, processing } = useDonnaAvatar()
 | `processing` | Se espera la respuesta del backend |
 
 El contenedor también expone `data-speaking`, `data-listening` y `data-processing`.
+
+#### Depuración del lip-sync (`?debug=lipsync`)
+
+Para medir el desfase entre el audio y la boca, abre la aplicación con `?debug=lipsync` (por ejemplo, `http://localhost:3000/?debug=lipsync`). Sin ese parámetro no se registra nada y el avatar funciona igual.
+
+Mientras Donna habla, el avatar guarda una muestra por fotograma en `window.__donnaLipSync`. El registro se vacía al llegar cada respuesta nueva.
+
+| Campo | Contenido |
+| --- | --- |
+| `t` | `performance.now()` del fotograma (ms) |
+| `audioTime` | `audio.currentTime` (s) |
+| `viseme` | Visema que devuelve `visemeAt()` para ese instante |
+| `jawOpen` | Peso real de `jawOpen` en el modelo tras el suavizado (0..1), no el objetivo |
+
+Desde la consola del navegador:
+
+```js
+__donnaLipSync                  // muestras de la última respuesta
+copy(__donnaLipSyncCsv())       // copia el CSV al portapapeles (Chrome, Edge, Firefox)
+__donnaLipSyncDownload()        // descarga donna-lipsync.csv
+```
+
+En este modo, el contenedor del canvas (`.donna-avatar-canvas`) también expone el visema actual en `data-viseme`.
 
 ### Conexión con FastAPI (`donnaApi.ts`)
 
@@ -210,7 +235,7 @@ Las variables `NUXT_PUBLIC_*` son visibles en el navegador: no guardes en ellas 
 
 - `npm run typecheck` termina sin errores.
 - `npm run build` termina correctamente.
-- `npm test`: 51 de 51 pruebas superadas (19 del cliente de la API, 26 del historial y 6 de visemas). Usan un servidor HTTP local que imita el contrato documentado (no el backend real) y cubren:
+- `npm test`: 55 de 55 pruebas superadas (19 del cliente de la API, 26 del historial, 6 de visemas y 4 del registro de lip-sync). Usan un servidor HTTP local que imita el contrato documentado (no el backend real) y cubren:
   - envío `POST /api/ask` con `multipart/form-data`, campo `audio` y extensión admitida;
   - interpretación del ejemplo de respuesta del README, visemas y `audio_url` relativa;
   - validación de URLs de `open_url` y de audio (esquemas peligrosos, credenciales, otros orígenes);
@@ -236,6 +261,7 @@ Las variables `NUXT_PUBLIC_*` son visibles en el navegador: no guardes en ellas 
 - Apertura de `open_url` y botón alternativo si se bloquea la ventana emergente.
 - Lectores de pantalla (VoiceOver), incluida la navegación con teclado entre pestañas.
 - Pestaña de historial con los tres temas y en pantallas estrechas; que el avatar no se mueve al escuchar un audio del historial.
+- Registro `?debug=lipsync` con una respuesta real: muestras en `window.__donnaLipSync`, `data-viseme` y descarga del CSV.
 
 El modo demostración no ejercita ninguna de las partes que dependen del backend.
 
