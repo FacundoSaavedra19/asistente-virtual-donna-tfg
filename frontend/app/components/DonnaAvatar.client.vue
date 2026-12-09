@@ -6,8 +6,9 @@
  * examples) and, while the answer audio is playing, moves the mouth with the
  * viseme that matches `audio.currentTime`.
  * The `.client` suffix makes Nuxt render it only in the browser (WebGL).
+ * With `?debug=lipsync` it also logs every frame (see utils/lipSyncDebug).
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
@@ -15,6 +16,12 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { useDonnaAvatar } from '../composables/useDonnaAvatar'
 import { MOUTH_BLENDSHAPES, VISEME_SHAPES, visemeAt } from '../utils/visemeMouth'
+import {
+  downloadCsv,
+  isLipSyncDebug,
+  lipSyncToCsv,
+  type LipSyncSample
+} from '../utils/lipSyncDebug'
 
 const MODEL_URL = '/models/facecap.glb'
 const TRANSCODER_PATH = '/basis/'
@@ -30,6 +37,26 @@ const loadError = ref('')
 let renderer: THREE.WebGLRenderer | null = null
 let resizeObserver: ResizeObserver | null = null
 let frameId = 0
+
+// Lip-sync debug log (only with ?debug=lipsync). The array keeps its identity,
+// so a reference taken in the console stays valid between answers.
+const debugLipSync = isLipSyncDebug(window.location.search)
+const lipSyncLog: LipSyncSample[] = []
+
+if (debugLipSync) {
+  window.__donnaLipSync = lipSyncLog
+  window.__donnaLipSyncCsv = () => lipSyncToCsv(lipSyncLog)
+  window.__donnaLipSyncDownload = () =>
+    downloadCsv(lipSyncToCsv(lipSyncLog), 'donna-lipsync.csv')
+  // app.vue sets new visemes for every answer, so the log starts empty each time.
+  watch(visemes, () => {
+    lipSyncLog.length = 0
+  })
+  console.info(
+    '[Donna] Lip-sync debug on: window.__donnaLipSync, ' +
+    '__donnaLipSyncCsv(), __donnaLipSyncDownload()'
+  )
+}
 
 onMounted(async () => {
   const el = container.value
@@ -97,6 +124,20 @@ onMounted(async () => {
     influences[index]! += (target - influences[index]!) * blend
   }
 
+  // Debug only: stores the frame and exposes the viseme as data-viseme.
+  // It reads the weights after smoothing and never changes them.
+  const jawOpenIndex = dictionary.jawOpen!
+  function logLipSync(playing: boolean, viseme: string) {
+    if (el!.dataset.viseme !== viseme) el!.dataset.viseme = viseme
+    if (!playing) return
+    lipSyncLog.push({
+      t: performance.now(),
+      audioTime: audio.value!.currentTime,
+      viseme,
+      jawOpen: influences[jawOpenIndex]!
+    })
+  }
+
   // Animation loop
   const clock = new THREE.Clock()
   let nextBlink = 2
@@ -116,6 +157,7 @@ onMounted(async () => {
     for (const name of MOUTH_BLENDSHAPES) {
       setWeight(name, shape[name] ?? 0, blend)
     }
+    if (debugLipSync) logLipSync(!!playing, viseme)
 
     // 2. Blink every few seconds so the face looks alive
     if (now > nextBlink) {
@@ -143,6 +185,11 @@ onBeforeUnmount(() => {
   renderer?.dispose()
   renderer?.domElement.remove()
   renderer = null
+  if (debugLipSync) {
+    delete window.__donnaLipSync
+    delete window.__donnaLipSyncCsv
+    delete window.__donnaLipSyncDownload
+  }
 })
 </script>
 
