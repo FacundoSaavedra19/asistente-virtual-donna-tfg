@@ -1,0 +1,31 @@
+archivo,frase_esperada,transcripcion,wer,comando_esperado,comando_obtenido,acierto,latencia_ms,estado_http
+N01_A que día estamos.m4a,¿A qué día estamos?,que día estamos,0.5,fecha,dia,FALLA,4142,200
+N02_Abre Google.m4a,Abre Google,¿Qué pasa? ¿Qué pasa? ¿Qué pasa?,3.0,abrir_google,no_reconocido,FALLA,2493,200
+N03_Ayuda.m4a,Ayuda,¡Ajuda!,1.0,ayuda,no_reconocido,FALLA,1648,200
+N04_Buenos días.m4a,Buenos días,Buenos días.,0.5,saludo,saludo,OK,1992,200
+N05_Busca el tiempo en Andorra.m4a,Busca el tiempo en Andorra,Busca el tiempo en Andorra,0.0,buscar,buscar,OK,2229,200
+N06_Como te llamas.m4a,¿Cómo te llamas?,como te llamas,0.67,presentacion,presentacion,OK,2179,200
+N07_Cual es la capital de Francia.m4a,¿Cuál es la capital de Francia?,¿Cuál es la capital de Francia?,0.0,no_reconocido,no_reconocido,OK,2366,200
+N08_Cuanto es 9 menos 4.m4a,¿Cuánto es 9 menos 4?,¿Cuánto es 9 menos 4?,0.0,calculadora,calculadora,OK,2215,200
+N09_Que hora es.m4a,¿Qué hora es?,¿Qué hora es?,0.0,hora,hora,OK,2324,200
+N10_Quiero ver YouTube.m4a,Quiero ver YouTube,Cero Edge YouTube,0.67,abrir_youtube,no_reconocido,FALLA,5013,200
+F01_que hora es.m4a,¿Qué hora es?,¿Qué hora es?,0.0,hora,hora,OK,2335,200
+F02_Que fecha es hoy.m4a,¿Qué fecha es hoy?,¿Qué fecha es soy?,0.25,fecha,fecha,OK,2798,200
+F03_Abre google.m4a,Abre Google,Sabre Google,0.5,abrir_google,no_reconocido,FALLA,2278,200
+F04_Cuentame un chiste.m4a,Cuéntame un chiste,Cuéntame un chiste.,0.33,chiste,chiste,OK,3787,200
+F05_Cuantp es 5 + 3.m4a,¿Cuánto es 5 más 3?,¿Cuánto es 5 más 3?,0.0,calculadora,calculadora,OK,2703,200
+F06_Dime la hora.m4a,Dime la hora,Dime la hora.,0.33,hora,hora,OK,2879,200
+F07_Abre youtube.m4a,Abre YouTube,Abre U2,0.5,abrir_youtube,no_reconocido,FALLA,2803,200
+F08_Quien eres.m4a,¿Quién eres?,Y en Eres,1.5,presentacion,no_reconocido,FALLA,4680,200
+F09_Que dia es hoy.m4a,¿Qué día es hoy?,¿Qué dié soy?,0.75,dia,no_reconocido,FALLA,2734,200
+F10_Bla bla bla.m4a,Blablabla,"Blah, blah, blah, blah, blah.",5.0,no_reconocido,no_reconocido,OK,2892,200
+I01_Que dia es hoy.m4a,¿Qué día es hoy?,¿Qué diais soy?,0.75,dia,no_reconocido,FALLA,2496,200
+I02_Busca recetas de pizza.m4a,Busca recetas de pizza,Buscar redeta de pizza,0.5,buscar,buscar,OK,2636,200
+I03_Abre wikipedia.m4a,Abre Wikipedia,Abré un equipe de agua,2.0,abrir_wikipedia,no_reconocido,FALLA,2660,200
+I04_Hola.m4a,Hola,hola,0.0,saludo,saludo,OK,2989,200
+I05_Que puedes hacer.m4a,¿Qué puedes hacer?,¿Qué pueden saber?,0.67,ayuda,no_reconocido,FALLA,2561,200
+I06_Que fecha es hoy.m4a,¿Qué fecha es hoy?,¿Qué fecha soy?,0.5,fecha,fecha,OK,3644,200
+I07_Cuentame un chiste.m4a,Cuéntame un chiste,Cuentáon chiste.,1.0,chiste,chiste,OK,3139,200
+I08_Cuanto es 7 x 8.m4a,¿Cuánto es 7 por 8?,¿Cuántes siete por ojo?,0.8,calculadora,no_reconocido,FALLA,2872,200
+I09_Abre youtube.m4a,Abre YouTube,"Abre, you do.",1.5,abrir_youtube,no_reconocido,FALLA,2799,200
+I10_Pon la lavadora.m4a,Pon la lavadora,por la lavadora,0.33,no_reconocido,no_reconocido,OK,2762,200
