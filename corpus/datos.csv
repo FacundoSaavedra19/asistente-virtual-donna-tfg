@@ -9,13 +9,23 @@ N07_Cual es la capital de Francia.m4a,"¿Cuál es la capital de Francia?",no_rec
 N08_Cuanto es 9 menos 4.m4a,"¿Cuánto es 9 menos 4?",calculadora,musica
 N09_Que hora es.m4a,"¿Qué hora es?",hora,rapido
 N10_Quiero ver YouTube.m4a,"Quiero ver YouTube",abrir_youtube,silencio
-f01.m4a,"¿Qué hora es?",hora,silencio
-F02.m4a,"¿Qué fecha es hoy?",fecha,silencio
-F03.m4a,"Abre Google",abrir_google,silencio
-F04.m4a,"Cuéntame un chiste",chiste,silencio
-F05.m4a,"¿Cuánto es 5 más 3?",calculadora,silencio
-F06.m4a,"Dime la hora",hora,musica
-F07.m4a,"Abre YouTube",abrir_youtube,musica
-F08.m4a,"¿Quién eres?",presentacion,musica
-F09.m4a,"¿Qué día es hoy?",dia,rapido
-F10.m4a,"Blablabla",no_reconocido,silencio
+F01_que hora es.m4a,"¿Qué hora es?",hora,silencio
+F02_Que fecha es hoy.m4a,"¿Qué fecha es hoy?",fecha,silencio
+F03_Abre google.m4a,"Abre Google",abrir_google,silencio
+F04_Cuentame un chiste.m4a,"Cuéntame un chiste",chiste,silencio
+F05_Cuantp es 5 + 3.m4a,"¿Cuánto es 5 más 3?",calculadora,silencio
+F06_Dime la hora.m4a,"Dime la hora",hora,musica
+F07_Abre youtube.m4a,"Abre YouTube",abrir_youtube,musica
+F08_Quien eres.m4a,"¿Quién eres?",presentacion,musica
+F09_Que dia es hoy.m4a,"¿Qué día es hoy?",dia,rapido
+F10_Bla bla bla.m4a,"Blablabla",no_reconocido,silencio
+I01_Que dia es hoy.m4a,"¿Qué día es hoy?",dia,silencio
+I02_Busca recetas de pizza.m4a,"Busca recetas de pizza",buscar,silencio
+I03_Abre wikipedia.m4a,"Abre Wikipedia",abrir_wikipedia,silencio
+I04_Hola.m4a,"Hola",saludo,silencio
+I05_Que puedes hacer.m4a,"¿Qué puedes hacer?",ayuda,silencio
+I06_Que fecha es hoy.m4a,"¿Qué fecha es hoy?",fecha,musica
+I07_Cuentame un chiste.m4a,"Cuéntame un chiste",chiste,musica
+I08_Cuanto es 7 x 8.m4a,"¿Cuánto es 7 por 8?",calculadora,musica
+I09_Abre youtube.m4a,"Abre YouTube",abrir_youtube,lento
+I10_Pon la lavadora.m4a,"Pon la lavadora",no_reconocido,silencio
